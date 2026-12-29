@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>ALPHABETZ PRESCHOOL - MATHS FUN</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#FFF3E0;overflow:hidden;height:100dvh}
+.app{max-width:480px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;background:linear-gradient(180deg,#FFE8F0 0%,#FFF9C4 38%,#E0F7FA 70%,#E8F5E9 100%);position:relative;overflow:hidden}
+.top{padding:8px 10px 4px;text-align:center}
+.brand{font-size:26px;font-weight:900;letter-spacing:.5px;color:#222;text-shadow:2px 2px 4px rgba(0,0,0,.25);line-height:1}
+.addr{font-size:16px;font-weight:700;color:#000;margin-top:3px}
+.gtitle{font-size:20px;font-weight:900;text-transform:uppercase;color:#D32F2F;text-shadow:1px 1px 3px rgba(211,47,47,.4);margin:5px 0 2px}
+.screen{display:none;flex:1;flex-direction:column;padding:6px 12px 6px;overflow:hidden;position:relative;z-index:2}
+.screen.active{display:flex}
+.card{background:rgba(255,255,255,.92);border:3px solid #7B1FA2;border-radius:18px;padding:10px;box-shadow:0 6px 0 #7B1FA2;text-align:center}
+.hud{display:flex;justify-content:space-between;font-weight:900;font-size:15px;margin:4px 2px}
+.hud b{background:transparent;padding:0;border:none;border-radius:0}
+.qtext{font-size:19px;font-weight:800;line-height:1.25;min-height:38px}
+.instr{font-size:13px;font-weight:700;color:#444;background:#FFFDE7;border:1px dashed #F9A825;border-radius:10px;padding:5px;margin:4px 0}
+.bigQ{font-size:52px;font-weight:900;letter-spacing:2px;margin:6px 0;line-height:1}
+.bigQ.sm{font-size:42px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.opt{background:#fff;border:3px solid #1565C0;border-radius:14px;font-size:28px;font-weight:900;padding:12px 4px;cursor:pointer;box-shadow:0 4px 0 #1565C0}
+.opt:active{transform:translateY(2px);box-shadow:0 2px 0 #1565C0}
+.opt.correct{background:#4CAF50!important;color:#fff;border-color:#2E7D32;box-shadow:0 4px 0 #2E7D32}
+.opt.wrong{background:#EF5350!important;color:#fff;border-color:#B71C1C;box-shadow:0 4px 0 #B71C1C}
+.opt:disabled{opacity:.95}
+.btnRow{display:flex;gap:6px;margin-top:auto;padding:7px 0 4px}
+.fbtn{flex:1;border:none;color:#fff;font-weight:900;font-size:12px;padding:11px 2px;border-radius:12px;cursor:pointer;text-transform:uppercase;box-shadow:0 3px 0 rgba(0,0,0,.3)}
+.fbtn:active{transform:translateY(2px)}
+.selBtn{width:100%;border:none;color:#fff;font-weight:900;font-size:17px;padding:14px;border-radius:16px;margin:6px 0;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.25);text-transform:uppercase}
+.imgRow{display:flex;gap:8px;justify-content:center;margin:6px 0}
+.imgBox{flex:1;background:#fff;border:3px solid #EF6C00;border-radius:14px;overflow:hidden;min-height:112px}
+.countBox{flex:1;background:#fff;border:1px solid transparent;border-radius:14px;overflow:hidden;min-height:112px;padding:6px}
+.countPics{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-items:center;min-height:84px;background:#fff}
+.countPic{width:44px;height:44px;object-fit:cover;display:block;background:#fff;border-radius:8px}
+.countPics.many .countPic{width:32px;height:32px}
+.countPic.dim{opacity:.25;filter:grayscale(1)}
+.addPics{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;min-height:88px;background:#fff;padding:6px}
+.addPicTile{background:#fff;border:1px solid #FF0000;border-radius:10px;padding:3px;box-shadow:0 1px 4px rgba(0,0,0,.18);line-height:0}
+.addPicTile img{width:46px;height:46px;object-fit:cover;display:block;background:#fff;border-radius:7px}
+.addPics.many{gap:6px}
+.addPics.many .addPicTile img{width:34px;height:34px}
+.addPicTile.dim img{opacity:.25;filter:grayscale(1)}
+.addIcon{font-size:32px;line-height:1;display:flex;align-items:center;justify-content:center;width:46px;height:46px}
+.addPics.many .addIcon{font-size:24px;width:34px;height:34px}
+.addPicTile.dim .addIcon{opacity:.25;filter:grayscale(1)}
+.imgBox img{width:100%;height:104px;object-fit:cover;display:block}
+.imgBox p{margin:2px;font-weight:900;font-size:15px}
+.plus{font-size:44px;font-weight:900;align-self:center}
+.colBox{font-size:44px;font-weight:900;line-height:1.05;background:#fff;border:3px solid #00838F;border-radius:16px;padding:8px 22px;display:inline-block;min-width:150px;text-align:right}
+.numPick{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:8px}
+.numPick button{width:52px;height:52px;border-radius:50%;border:3px solid #6A1B9A;background:#fff;font-size:22px;font-weight:900;box-shadow:0 3px 0 #6A1B9A}
+.numPick button.sel{background:#FFEB3B}
+.slots{display:flex;gap:8px;justify-content:center;align-items:center;margin:8px 0}
+.slot{width:68px;height:64px;border:3px dashed #D32F2F;border-radius:12px;background:#FFF3E0;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900}
+.matchGrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px}
+.matchGrid button{background:#fff;border:3px solid #2E7D32;border-radius:12px;padding:9px 4px;margin:2px 0 !important;font-weight:900;font-size:26px;box-shadow:0 3px 0 #2E7D32}
+#matchInfo{margin-top:4px !important}
+.matchGrid button.done{background:#C8E6C9}
+.matchGrid button.sel{background:#FFEB3B}
+.feedback{font-size:20px;font-weight:900;min-height:26px;margin:3px 0}
+.progress{height:10px;background:#ddd;border-radius:20px;overflow:hidden;margin:4px 0}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#FF4081,#7C4DFF);width:10%}
+.homeHero{text-align:center}
+.heroImg{width:100%;height:168px;object-fit:cover;border-radius:18px;border:4px solid #FF6D00;box-shadow:0 6px 0 #FF6D00}
+.badge{display:inline-block;background:#FFEB3B;border:2px solid #F57F17;border-radius:20px;padding:3px 12px;font-weight:900;font-size:13px}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;display:none;z-index:1}
+.confetti span{position:absolute;font-size:22px;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(520px) rotate(360deg);opacity:0}}
+.resultBig{font-size:64px;font-weight:900;color:#2E7D32;line-height:1}
+</style></head>
+<body><div class="app" id="app">
+<div class="confetti" id="confetti"></div>
+<div class="top"><div class="brand">ALPHABETZ PRESCHOOL</div><div class="addr">Baburhat, Cooch Behar - 736156</div><div class="gtitle" id="gtitle">MATHS FUN</div></div>
+
+<!-- INDEX -->
+<div class="screen active" id="scr-index">
+<div class="homeHero"><img class="heroImg" src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&q=80&auto=format&fit=crop" alt="Maths Fun"><div style="margin:6px 0"><span class="badge">✦ JKG • SKG • LEARN WITH FUN ✦</span></div>
+<h2 style="font-size:28px;margin:4px 0;color:#6A1B9A">MATHS FUN</h2><p style="font-size:14px;font-weight:700;margin:0 0 8px">Count • Add • Take Away • Play &amp; Learn!</p>
+<p class="instr">Tap ADDITION to add numbers. Tap SUBTRACTION to take away numbers. Listen and read every question.</p></div>
+<button class="selBtn" style="background:linear-gradient(135deg,#FF6D00,#FFAB00)" onclick="goSel('add')">➕ ADDITION &nbsp;•&nbsp; 5 GAMES</button>
+<button class="selBtn" style="background:linear-gradient(135deg,#00838F,#00ACC1)" onclick="goSel('sub')">➖ SUBTRACTION &nbsp;•&nbsp; 5 GAMES</button>
+<div class="card" style="margin-top:6px"><b style="font-size:14px">How to Play:</b> <span style="font-size:13px">10 Questions • 2 Chances • Score out of 10 • No Carrying • No Borrowing</span></div>
+<div class="btnRow"><button class="fbtn" style="background:linear-gradient(135deg,#7B1FA2,#AB47BC)" onclick="speak('Welcome to Maths Fun. Tap Addition or Subtraction to start playing.')">🔊 HEAR INSTRUCTIONS</button></div>
+</div>
+
+<!-- SELECTION -->
+<div class="screen" id="scr-sel"><div class="card"><h2 id="selTitle" style="margin:2px 0;font-size:22px">ADDITION GAMES</h2><p class="instr" id="selInstr"></p><div id="selList"></div></div>
+<div class="btnRow"><button class="fbtn" style="background:#78909C" onclick="show('scr-index')">🏠 HOME</button></div></div>
+
+<!-- GAME -->
+<div class="screen" id="scr-game">
+<div class="hud"><span>QST <b id="hudQ">1 / 10</b></span><span>SCORE <b id="hudS">0 / 10</b></span></div>
+<div class="progress"><i id="prog"></i></div>
+<div class="card" id="gameCard"></div>
+<div class="feedback" id="fb"></div>
+<div class="btnRow">
+<button class="fbtn" style="background:linear-gradient(135deg,#2E7D32,#66BB6A)" onclick="restartGame()">RESTART</button>
+<button class="fbtn" style="background:linear-gradient(135deg,#F57F17,#FFB300)" onclick="shuffleGame()">SHUFFLE</button>
+<button class="fbtn" style="background:linear-gradient(135deg,#6D4C41,#A1887F)" onclick="exitGame()">EXIT</button>
+<button class="fbtn" style="background:linear-gradient(135deg,#1565C0,#42A5F5)" onclick="show('scr-index')">HOME</button>
+</div></div>
+
+<!-- RESULT -->
+<div class="screen" id="scr-result"><div class="card"><h2 style="margin:2px">🎉 GREAT JOB! 🎉</h2><div class="resultBig" id="resScore">0 / 10</div><p id="resMsg" style="font-weight:800;font-size:16px"></p><p style="font-size:15px"><b>Correct:</b> <span id="resC">0</span> &nbsp;|&nbsp; <b>Wrong:</b> <span id="resW">0</span></p><p class="instr" id="resDetail"></p>
+<button class="selBtn" style="background:linear-gradient(135deg,#2E7D32,#66BB6A)" onclick="restartGame()">↻ PLAY AGAIN</button>
+<button class="selBtn" style="background:linear-gradient(135deg,#1565C0,#42A5F5)" onclick="nextGame()">NEXT GAME →</button>
+<button class="selBtn" style="background:linear-gradient(135deg,#7B1FA2,#AB47BC)" onclick="show('scr-index')">🏠 HOME</button></div></div>
+
+</div>
+<script>
+let _timers=[];function _t(fn,ms){let id=setTimeout(fn,ms);_timers.push(id);return id;}function _clearTimers(){_timers.forEach(function(id){clearTimeout(id);});_timers=[];}
+let curType='add',curGame=1,questions=[],qi=0,score=0,attempt=0,locked=false,selectedSlot=0,matchSel=null,matchPairs={},matchDone=0;
+const IMGS={
+apple:'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=600&q=80&auto=format&fit=crop',
+banana:'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=600&q=80&auto=format&fit=crop',
+orange:'https://images.unsplash.com/photo-1547514701-42782101795e?w=600&q=80&auto=format&fit=crop',
+ball:'https://images.unsplash.com/photo-1519689680058-324335c77eba?w=600&q=80&auto=format&fit=crop',
+strawberry:'https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=600&q=80&auto=format&fit=crop',
+mango:'https://images.unsplash.com/photo-1553279768-865429fa0078?w=600&q=80&auto=format&fit=crop'
+};
+const FRUITS=Object.values(IMGS);
+const ICONS=['🍎','🍌','🍊','⚽','🍓','🥭'];
+let _speakTimer=null;
+function speak(t){try{if(_speakTimer)clearTimeout(_speakTimer);speechSynthesis.cancel();_speakTimer=setTimeout(function(){let u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=0.95;let vs=speechSynthesis.getVoices();let v=vs.find(x=>/en-GB|en_GB|British/i.test(x.name+x.lang))||vs.find(x=>x.lang&&x.lang.startsWith('en'));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u);},120);}catch(e){}}
+function show(id){_clearTimers();try{if(_speakTimer)clearTimeout(_speakTimer);speechSynthesis.cancel();}catch(e){}document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.getElementById('gtitle').textContent=id==='scr-index'?'MATHS FUN':id==='scr-sel'?(curType==='add'?'ADDITION':'SUBTRACTION'):id==='scr-result'?'RESULT':'MATHS FUN';}
+function goSel(t){curType=t;show('scr-sel');document.getElementById('selTitle').textContent=t==='add'?'ADDITION GAMES':'SUBTRACTION GAMES';document.getElementById('selInstr').textContent=t==='add'?'Count and add numbers. No carrying. Choose one game to start.':'Count and take away numbers. No borrowing. Choose one game to start.';
+let names=t==='add'?['1. COUNT AND ADD','2. SOLVE THE ADDITION','3. MAKE THE NUMBER','4. COLUMN ADDITION','5. MATCH ADDITION AND ANSWER']:['1. TAKE AWAY AND COUNT','2. SOLVE THE SUBTRACTION','3. FIND THE MISSING NUMBER','4. MATCH SUBTRACTION AND ANSWER','5. COLUMN SUBTRACTION'];
+let colors=['#FF6D00','#00838F','#7B1FA2','#2E7D32','#D32F2F'];
+document.getElementById('selList').innerHTML=names.map((n,i)=>`<button class="selBtn" style="background:linear-gradient(135deg,${colors[i]},${colors[i]}CC)" onclick="startGame(${i+1})">${n}</button>`).join('');
+speak(t==='add'?'Addition games. Choose one of the five games.':'Subtraction games. Choose one of the five games.');}
+function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function genAddNoCarry(level){
+  let aTens,aUnits,bTens,bUnits,a,b;
+  if(level===1){ a=rnd(1,8); b=rnd(1,9-a); }
+  else if(level===2){ aTens=rnd(0,1); aUnits=rnd(1,8); bUnits=rnd(1,9-aUnits); bTens=0; a=aTens*10+aUnits; b=bTens*10+bUnits; if(a+b>20){ b=20-a; } }
+  else { aTens=rnd(1,3); aUnits=rnd(0,8); bTens=rnd(0,Math.min(3,4-aTens)); bUnits=rnd(0,9-aUnits); a=aTens*10+aUnits; b=bTens*10+bUnits; if(b===0){ b=1; } if(a+b>50){ b=50-a; } }
+  return [a,b,a+b];
+}
+function genSubNoBorrow(level){
+  let a,b,aTens,aUnits,bTens,bUnits;
+  if(level===1){ a=rnd(2,9); b=rnd(1,a-1); }
+  else if(level===2){ aTens=1; aUnits=rnd(1,9); a=10+aUnits; bTens=rnd(0,1); bUnits=rnd(0,aUnits); b=bTens*10+bUnits; if(b>=a||b===0){ b=rnd(1,aUnits); } }
+  else { aTens=rnd(2,4); aUnits=rnd(0,9); bTens=rnd(0,aTens-1); bUnits=rnd(0,aUnits); a=aTens*10+aUnits; b=bTens*10+bUnits; if(b>=a){ b=a-1; } if(b===0){ b=(aUnits>=1?1:10); } }
+  return [a,b,a-b];
+}
+function levelFor(i){return i<4?1:i<7?2:3}
+function makeQs(){
+questions=[];let seen=new Set();
+for(let i=0;i<10;i++){let lv=levelFor(i);let q={};
+if(curType==='add'){
+ if(curGame===1){let maxA=lv===1?3:lv===2?5:6;let a=rnd(1,maxA);let b=rnd(1,Math.min(lv===1?3:lv===2?4:6,9-a));let key=Math.min(a,b)+'+'+Math.max(a,b);if(seen.has(key)){i--;continue}seen.add(key);q={a,b,c:a+b};}
+ else if(curGame===2||curGame===4){let [a,b,c]=genAddNoCarry(lv);let key=Math.min(a,b)+'+'+Math.max(a,b);if(seen.has(key)){i--;continue}seen.add(key);q={a,b,c};}
+ if(curGame===3){let [a,b,c]=genAddNoCarry(lv);if(c<3){i--;continue}if(seen.has('t'+c)){i--;continue}seen.add('t'+c);q={a,b,c};}
+ if(curGame===5){let arr=[];let used=new Set();while(arr.length<5){let [aa,bb,cc]=genAddNoCarry(lv);let key=Math.min(aa,bb)+'+'+Math.max(aa,bb);if(used.has(key)||arr.some(x=>x.c===cc))continue;used.add(key);arr.push({a:aa,b:bb,c:cc});}q={pairs:arr};}
+}else{
+ if(curGame===1){let a=[3,4,5,6,7,8,9,11,12][rnd(0,8)];let b=rnd(1,Math.min(6,a>=10?a%10:a-1));let key=a+'-'+b;if(seen.has(key)){i--;continue}seen.add(key);q={a,b,c:a-b};}
+ else if(curGame===2||curGame===5){let [a,b,c]=genSubNoBorrow(lv);if(seen.has(a+'-'+b)){i--;continue}seen.add(a+'-'+b);q={a,b,c};}
+ if(curGame===3){let [a,b,c]=genSubNoBorrow(lv);if(seen.has(a+'-'+b)){i--;continue}seen.add(a+'-'+b);q={a,b,c};}
+ if(curGame===4){let arr=[];let used=new Set();while(arr.length<5){let [aa,bb,cc]=genSubNoBorrow(lv);if(used.has(aa+'-'+bb)||arr.some(x=>x.c===cc))continue;used.add(aa+'-'+bb);arr.push({a:aa,b:bb,c:cc});}q={pairs:arr};}
+}
+questions.push(q);}}
+function startGame(n){_clearTimers();curGame=n;makeQs();qi=0;score=0;show('scr-game');renderQ();}
+function restartGame(){_clearTimers();makeQs();qi=0;score=0;show('scr-game');renderQ();}
+function shuffleGame(){_clearTimers();makeQs();qi=0;score=0;renderQ();speak('New questions. Good luck.');}
+function exitGame(){_clearTimers();goSel(curType);}
+function nextGame(){_clearTimers();let nxt=curGame+1;let max=5;if(nxt>max){goSel(curType==='add'?'sub':'add');return;}startGame(nxt);}
+function praise(){return ['Brilliant!','Excellent!','Superb!','Fantastic!','Well Done!'][rnd(0,4)]}
+function confetti(){let c=document.getElementById('confetti');c.style.display='block';c.innerHTML='';let em=['🌸','🌼','⭐','🎉','💐','🌷'];for(let i=0;i<28;i++){let s=document.createElement('span');s.textContent=em[rnd(0,5)];s.style.left=rnd(0,95)+'%';s.style.top='-10px';s.style.animationDelay=(Math.random()*0.6)+'s';c.appendChild(s);}setTimeout(()=>c.style.display='none',2000);}
+function updateHud(){document.getElementById('hudQ').textContent=(Math.min(qi+1,10))+' / 10';document.getElementById('hudS').textContent=score+' / 10';document.getElementById('prog').style.width=((qi+1)/10*100)+'%';}
+function correct(){let p=praise();document.getElementById('fb').textContent='✅ '+p;document.getElementById('fb').style.color='#2E7D32';speak(p+' Correct answer.');confetti();if(attempt===0)score++;updateHud();_t(nextQ,1400);}
+function wrong(msg){document.getElementById('fb').textContent='💛 Oops! Try Again!';document.getElementById('fb').style.color='#E65100';speak('Oops! Try again. You can do it.');}
+function nextQ(){qi++;if(qi>=10){showResult();}else renderQ();}
+function showResult(){document.getElementById('resScore').textContent=score+' / 10';document.getElementById('resC').textContent=score;document.getElementById('resW').textContent=10-score;let m=score>=9?'You are a Maths Star! 🌟':score>=7?'Excellent Work! Keep it up!':score>=5?'Good Job! Practice makes perfect!':'Well Done! Keep Trying, Superstar!';document.getElementById('resMsg').textContent=m;document.getElementById('resDetail').textContent=`You answered ${score} correctly out of 10. ${m}`;show('scr-result');speak(`Great job. Your score is ${score} out of 10. ${m}`);confetti();}
+function optsFor(ans,spread=3,minVal=0){let s=new Set([ans]);let guard=0;while(s.size<4&&guard++<100){let v=ans+rnd(-spread,spread);if(v>=minVal&&v!==ans)s.add(v);}return shuffle([...s]);}
+function renderQ(){
+updateHud();attempt=0;locked=false;matchSel=null;matchPairs={};matchDone=0;selectedSlot=0;
+document.getElementById('fb').textContent='';let q=questions[qi];let el=document.getElementById('gameCard');let title=curType==='add'?['COUNT AND ADD','SOLVE THE ADDITION','MAKE THE NUMBER','COLUMN ADDITION','MATCH ADDITION AND ANSWER'][curGame-1]:['TAKE AWAY AND COUNT','SOLVE THE SUBTRACTION','FIND THE MISSING NUMBER','MATCH SUBTRACTION AND ANSWER','COLUMN SUBTRACTION'][curGame-1];
+document.getElementById('gtitle').textContent=title;
+let instrMap={add:['Count both groups. How many in total?','Solve the addition. Choose the correct answer.','Choose two numbers that make the target number.','Add the numbers in the column. Choose the answer.','Choose two numbers that add up to the target.','Match each addition to its correct answer.'],sub:['Count how many are left.','Solve the subtraction. Choose the correct answer.','Find the missing number.','Match each subtraction to its correct answer.','Subtract the numbers in the column. Choose the answer.']};
+let instr=instrMap[curType][curGame-1];
+let html=`<div style="font-size:12px;font-weight:900;color:#7B1FA2">⭐ ${title}</div><div class="instr">${instr}</div>`;
+if(curType==='add'&&curGame===1){let ic1=ICONS[qi%ICONS.length],ic2=ICONS[(qi+1)%ICONS.length];let opts=optsFor(q.c,2);let pics=(ic,n)=>{let s='';for(let k=0;k<n;k++){s+=`<span class="addPicTile"><span class="addIcon">${ic}</span></span>`;}return `<div class="addPics ${n>6?'many':''}">${s}</div>`;};html+=`<div class="imgRow"><div class="countBox">${pics(ic1,q.a)}<p>${q.a} ${q.a===1?'Fruit':'Fruits'}</p></div><div class="plus">+</div><div class="countBox">${pics(ic2,q.b)}<p>${q.b} ${q.b===1?'Fruit':'Fruits'}</p></div></div><div class="bigQ">${q.a} + ${q.b} = ?</div><div class="grid2">${opts.map(o=>`<button class="opt" onclick="checkOpt(this,${o},${q.c})">${o}</button>`).join('')}</div>`;speak(`What is ${q.a} plus ${q.b}? Count and choose.`);}
+else if(curType==='add'&&curGame===2){let opts=optsFor(q.c,4);html+=`<div class="bigQ">${q.a} + ${q.b} = ?</div><div class="grid2">${opts.map(o=>`<button class="opt" onclick="checkOpt(this,${o},${q.c})">${o}</button>`).join('')}</div>`;speak(`What is ${q.a} plus ${q.b}?`);}
+else if(curType==='add'&&curGame===3){html+=`<div>TARGET NUMBER</div><div class="bigQ" style="color:#D32F2F">${q.c}</div><div class="slots"><div class="slot" id="slot0">?</div><div style="font-size:36px;font-weight:900">+</div><div class="slot" id="slot1">?</div><div style="font-size:36px">=</div><div class="slot">${q.c}</div></div><div>Tap a box, then tap a number:</div><div class="numPick" id="numPick"></div>`;speak(`Make the number ${q.c}. Choose two numbers that add up to ${q.c}.`);_t(()=>buildMake(q),30);}
+else if(curType==='add'&&curGame===4){let opts=optsFor(q.c,4);html+=`<div class="colBox">${q.a}<br>+ ${q.b}<br><hr style="border:2px solid #000;margin:4px 0"> ?</div><div class="grid2" style="margin-top:10px">${opts.map(o=>`<button class="opt" onclick="checkOpt(this,${o},${q.c})">${o}</button>`).join('')}</div>`;speak(`What is ${q.a} plus ${q.b}?`);}
+else if(curType==='add'&&curGame===5){let sums=q.pairs;let ans=shuffle(sums.map(s=>s.c));html+=`<div style="font-size:13px;font-weight:800">Tap a sum, then tap its answer.</div><div class="matchGrid"><div>${sums.map((s,i)=>`<button id="mL${i}" onclick="matchPick('L',${i},${s.c})" style="width:100%;margin:4px 0">${s.a} + ${s.b}</button>`).join('')}</div><div>${ans.map((a,i)=>`<button id="mR${i}" onclick="matchPick('R',${i},${a})" style="width:100%;margin:4px 0">${a}</button>`).join('')}</div></div><div id="matchInfo" style="font-weight:800;font-size:19px;margin-top:8px">Matched: 0 / 5</div>`;speak(`Match each addition to its correct answer.`);}
+else if(curType==='sub'&&curGame===1){let ic=ICONS[qi%ICONS.length];let opts=optsFor(q.c,2);let pics='';for(let k=0;k<q.a;k++){pics+=`<span class="addPicTile ${k<q.b?'dim':''}"><span class="addIcon">${ic}</span></span>`;}html+=`<div class="imgRow"><div class="countBox"><div class="addPics ${q.a>6?'many':''}">${pics}</div><p>${q.a} ${q.a===1?'Fruit':'Fruits'} - Take away ${q.b}</p></div></div><div class="bigQ">${q.a} − ${q.b} = ?</div><div style="font-size:13px;font-weight:700">Count what is left.</div><div class="grid2">${opts.map(o=>`<button class="opt" onclick="checkOpt(this,${o},${q.c})">${o}</button>`).join('')}</div>`;speak(`${q.a} take away ${q.b}. How many are left?`);}
+else if(curType==='sub'&&curGame===2){let opts=optsFor(q.c,4);html+=`<div class="bigQ">${q.a} − ${q.b} = ?</div><div class="grid2">${opts.map(o=>`<button class="opt" onclick="checkOpt(this,${o},${q.c})">${o}</button>`).join('')}</div>`;speak(`What is ${q.a} minus ${q.b}?`);}
+else if(curType==='sub'&&curGame===3){let opts=optsFor(q.b,3,1);html+=`<div class="bigQ">${q.a} − ? = ${q.c}</div><div class="grid2">${opts.map(o=>`<button class="opt" onclick="checkOpt(this,${o},${q.b})">${o}</button>`).join('')}</div>`;speak(`${q.a} minus what equals ${q.c}? Find the missing number.`);}
+else if(curType==='sub'&&curGame===4){let sums=q.pairs;let ans=shuffle(sums.map(s=>s.c));html+=`<div style="font-size:13px;font-weight:800">Tap a sum, then tap its answer.</div><div class="matchGrid"><div>${sums.map((s,i)=>`<button id="mL${i}" onclick="matchPick('L',${i},${s.c})" style="width:100%;margin:4px 0">${s.a} − ${s.b}</button>`).join('')}</div><div>${ans.map((a,i)=>`<button id="mR${i}" onclick="matchPick('R',${i},${a})" style="width:100%;margin:4px 0">${a}</button>`).join('')}</div></div><div id="matchInfo" style="font-weight:800;font-size:19px;margin-top:8px">Matched: 0 / 5</div>`;speak(`Match each subtraction to its correct answer.`);window._matchSums=sums;window._matchAns=ans;}
+else if(curType==='sub'&&curGame===5){let opts=optsFor(q.c,4);html+=`<div class="colBox">${q.a}<br>− ${q.b}<br><hr style="border:2px solid #000;margin:4px 0"> ?</div><div class="grid2" style="margin-top:10px">${opts.map(o=>`<button class="opt" onclick="checkOpt(this,${o},${q.c})">${o}</button>`).join('')}</div>`;speak(`What is ${q.a} minus ${q.b}?`);}
+el.innerHTML=html;
+}
+function buildMake(q){
+let _np=document.getElementById('numPick');if(!_np||!document.getElementById('slot0')||!document.getElementById('slot1'))return;
+let vals=new Set([q.a,q.b]);while(vals.size<6){let v=rnd(1,Math.max(9,q.c-1));if(v!==q.c)vals.add(v);}let arr=shuffle([...vals]);
+document.getElementById('numPick').innerHTML=arr.map(v=>`<button onclick="pickNum(${v},this)">${v}</button>`).join('');
+document.getElementById('slot0').onclick=()=>{selectedSlot=0;hlSlot()};document.getElementById('slot1').onclick=()=>{selectedSlot=1;hlSlot()};hlSlot();window._makeQ=q;
+}
+function hlSlot(){[0,1].forEach(i=>{let s=document.getElementById('slot'+i);if(s)s.style.background=i===selectedSlot?'#FFEB3B':'#FFF3E0';});}
+function pickNum(v,btn){
+  var q=window._makeQ;
+  var s0=document.getElementById('slot0');
+  var s1=document.getElementById('slot1');
+  var cur=0;
+  if(s0.textContent==='?'){cur=0;}
+  else if(s1.textContent==='?'){cur=1;}
+  else{cur=selectedSlot;}
+  document.getElementById('slot'+cur).textContent=v;
+  btn.style.background='#E1BEE7';
+  if(s0.textContent!=='?' && s1.textContent!=='?'){
+    var sum=parseInt(s0.textContent)+parseInt(s1.textContent);
+    if(sum===q.c){ s0.style.color='#FF0000'; s1.style.color='#FF0000'; correct(); return; }
+    if(attempt===0){
+      attempt=1; wrong();
+      _t(function(){ s0.textContent='?'; s1.textContent='?'; document.querySelectorAll('#numPick button').forEach(function(b){b.style.background='#fff';}); },900);
+    } else {
+      document.getElementById('fb').textContent='The correct pair is '+q.a+' + '+q.b+' = '+q.c;
+      speak('The correct pair is '+q.a+' plus '+q.b);
+      _t(nextQ,1600);
+    }
+  } else { selectedSlot=1; hlSlot(); }
+}
+function revealAnswer(v){try{var card=document.getElementById('gameCard');if(!card)return;var sels=['.bigQ','.colBox'];for(var i=0;i<sels.length;i++){var el=card.querySelector(sels[i]);if(el&&el.textContent.indexOf('?')>=0){el.innerHTML=el.innerHTML.replace('?','<span style="color:#FF0000">'+v+'</span>');return;}}}catch(e){}}
+function checkOpt(btn,val,ans){if(locked)return;if(val===ans){revealAnswer(ans);btn.classList.add('correct');locked=true;correct();}else{btn.classList.add('wrong');btn.disabled=true;if(attempt===0){attempt=1;wrong();}else{locked=true;document.getElementById('fb').textContent='The correct answer is '+ans; speak('The correct answer is '+ans);_t(nextQ,1600);}}}
+function matchPick(side,idx,val){
+if(side==='L'){matchSel={side,idx,val};document.querySelectorAll('.matchGrid button').forEach(b=>b.classList.remove('sel'));document.getElementById('mL'+idx).classList.add('sel');speak('Now choose the answer.');}
+else{if(!matchSel)return;let correctVal=matchSel.val;let btnL=document.getElementById('mL'+matchSel.idx),btnR=document.getElementById('mR'+idx);
+if(val===correctVal){btnR.style.color='#FF0000';btnL.classList.add('done');btnR.classList.add('done');btnL.disabled=true;btnR.disabled=true;matchDone++;document.getElementById('matchInfo').textContent='Matched: '+matchDone+' / 5';speak(praise());if(matchDone===5){if(attempt===0)score++;updateHud();confetti();_t(nextQ,1200);}matchSel=null;}
+else{if(attempt===0)attempt=1;document.getElementById('fb').textContent='💛 Oops! Try Again!';speak('Oops! Try again.');matchSel=null;document.querySelectorAll('.matchGrid button').forEach(b=>b.classList.remove('sel'));}}}
+</script></body></html>
