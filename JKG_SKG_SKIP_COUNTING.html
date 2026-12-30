@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>ALPHABETZ PRESCHOOL - Skip Counting</title><style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}html,body{height:100%;overflow:hidden}body{font-family:'Segoe UI',Arial,sans-serif;background:#FFF7E6;display:flex;justify-content:center}
+.wrap{width:100%;max-width:430px;height:100dvh;display:flex;flex-direction:column;background:linear-gradient(180deg,#FFF3C4 0%,#FFE8F0 38%,#E0F7FF 100%);overflow:hidden;position:relative}
+header{text-align:center;padding:6px 8px 2px}h1{font-size:22px;letter-spacing:.5px;color:#2B2B2B;text-shadow:2px 2px 0 #fff,0 0 8px rgba(0,0,0,.18)}h1 span{color:#E91E63}.addr{font-size:11px;color:#555;font-weight:600}.title{margin:4px auto 0;background:#7C4DFF;color:#fff;display:inline-block;padding:3px 14px;border-radius:20px;font-size:13px;font-weight:800;letter-spacing:.6px;box-shadow:0 3px 0 #5A2ED1}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:7px 10px 2px}.pill{background:#fff;border:2px solid #222;border-radius:12px;padding:5px 10px;font-weight:900;font-size:15px;box-shadow:0 2px 0 #ddd}.pill b{color:#E91E63}
+.main{flex:1;display:flex;flex-direction:column;padding:4px 10px 6px;overflow:hidden}
+.catlabel{text-align:center;font-size:14px;font-weight:900;color:#6A1B9A;background:#fff;border-radius:10px;padding:4px;margin:2px 0 22px}
+.seq{display:flex;justify-content:center;gap:6px;margin:6px 0 8px}.box{width:62px;height:58px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;background:#fff;border:3px solid #333;box-shadow:0 3px 0 rgba(0,0,0,.15)}.box.given{background:#FFEB3B}.box.blank{background:#fff;border-style:dashed;color:#7C4DFF}.box.filled{background:#C8E6C9;border-style:solid}.dot{font-size:26px;font-weight:900;align-self:center;color:#333}
+.opts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:4px}.opt{height:58px;border-radius:14px;border:3px solid #222;font-size:26px;font-weight:900;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.2);color:#fff}.opt:active{transform:scale(.96)}.opt.used{opacity:.25;pointer-events:none;transform:none}
+.c1{background:#FF5252}.c2{background:#FF9800}.c3{background:#4CAF50}.c4{background:#2196F3}.c5{background:#9C27B0}.c6{background:#00BCD4}
+.feedback{text-align:center;height:22px;font-weight:900;font-size:16px;color:#2E7D32;margin-top:6px}
+.btnrow{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:7px;padding:6px 10px 8px}.fbtn{border:none;border-radius:12px;padding:11px 2px;color:#fff;font-weight:900;font-size:13px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.25)}.fbtn:disabled{opacity:.45}.b-home{background:linear-gradient(135deg,#FF6B6B,#EE0979)}.b-rest{background:linear-gradient(135deg,#FFA751,#FF5722)}.b-shuf{background:linear-gradient(135deg,#4776E6,#8E54E9)}.b-next{background:linear-gradient(135deg,#11998E,#38EF7D)}
+/* index */
+.index{flex:1;display:flex;flex-direction:column;padding:8px 14px 10px;overflow:hidden}.idx-title{text-align:center;font-size:18px;font-weight:900;color:#4A148C;margin:6px 0}.bigbtn{width:100%;padding:16px;border:3px solid #222;border-radius:18px;font-size:26px;font-weight:900;margin:6px 0;cursor:pointer;color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.2)}.big-jkg{background:linear-gradient(135deg,#FF9800,#FF5722)}.big-skg{background:linear-gradient(135deg,#2196F3,#673AB7)}.catbtn{width:100%;padding:13px;border-radius:14px;border:2px solid #333;background:#fff;font-size:17px;font-weight:900;margin:5px 0;cursor:pointer;text-align:left}.catbtn span{float:right}.back{margin-top:6px;background:#333;color:#fff;border:none;padding:9px;border-radius:10px;font-weight:800}
+.complete{text-align:center;padding:14px}.bigscore{font-size:64px;font-weight:900;color:#E91E63}.msg{font-size:20px;font-weight:900;margin:6px 0}
+.hidden{display:none!important}
+@media(max-height:680px){.box{height:52px;width:56px;font-size:22px}.opt{height:52px}}
+</style></head><body><div class="wrap">
+<header><h1>ALPHABETZ <span>PRESCHOOL</span></h1><div class="addr">Baburhat, Cooch Behar - 736156</div><div class="title">SKIP COUNTING GAME</div></header>
+
+<div id="indexPage" class="index">
+<div class="idx-title" id="idxTitle">SELECT YOUR CLASS</div>
+<div id="classBox"><button class="bigbtn big-jkg" onclick="selectClass('JKG')">JKG</button><button class="bigbtn big-skg" onclick="selectClass('SKG')">SKG</button><p style="text-align:center;font-size:13px;color:#555;margin-top:8px;font-weight:700">Tap JKG or SKG to start</p></div>
+<div id="catBox" class="hidden">
+<button class="catbtn" onclick="startGame(2)">Skip Counting by 2 <span>➜</span></button>
+<button class="catbtn" onclick="startGame(3)">Skip Counting by 3 <span>➜</span></button>
+<button class="catbtn" onclick="startGame(5)">Skip Counting by 5 <span>➜</span></button>
+<button class="catbtn" onclick="startGame(10)">Skip Counting by 10 <span>➜</span></button>
+<button class="back" onclick="backToClass()">← BACK TO CLASS</button>
+</div></div>
+
+<div id="gamePage" class="main hidden">
+<div class="topbar"><div class="pill">QST : <b id="qst">1 / 5</b></div><div class="pill">SCORE : <b id="score">0 / 5</b></div></div>
+<div class="catlabel" id="catLabel"></div>
+<div class="seq" id="seq"></div>
+<div class="opts" id="opts"></div>
+<div class="feedback" id="fb"></div>
+</div>
+
+<div id="completePage" class="main hidden"><div class="complete"><div style="font-size:44px">🎉</div><div class="msg" id="compMsg">Well Done!</div><div>YOUR SCORE</div><div class="bigscore" id="finalScore">0 / 5</div><p id="compSub" style="font-weight:700;color:#555"></p>
+<button class="bigbtn" style="background:linear-gradient(135deg,#11998E,#38EF7D);font-size:18px" onclick="restartGame()">RESTART ↻</button>
+<button class="bigbtn" style="background:linear-gradient(135deg,#FF6B6B,#EE0979);font-size:18px" onclick="goHome()">HOME ⌂</button></div></div>
+
+<div id="btnRow" class="btnrow hidden"><button class="fbtn b-home" onclick="goHome()">HOME</button><button class="fbtn b-rest" onclick="restartGame()">RESTART</button><button class="fbtn b-shuf" onclick="shuffleAll()">SHUFFLE</button><button class="fbtn b-next" id="nextBtn" onclick="nextQ()" disabled>NEXT</button></div>
+</div>
+<script>
+let cls='',step=0,questions=[],qi=0,score=0,filled=[],currentOpts=[],answered=false,locked=false;
+const praise=["Brilliant!","Excellent!","Super!"];
+let speechQ=[],speaking=false;function speak(t,cb){speechQ.push({t,cb});playQ()}function playQ(){if(speaking||!speechQ.length)return;let item=speechQ.shift();speaking=true;try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(item.t);u.lang='en-GB';u.rate=0.88;u.pitch=1.1;u.onend=()=>{speaking=false;if(item.cb)item.cb();setTimeout(playQ,80)};u.onerror=()=>{speaking=false;setTimeout(playQ,80)};speechSynthesis.speak(u);setTimeout(()=>{if(speaking){speaking=false;playQ()}},8000);}catch(e){speaking=false;if(item.cb)item.cb();playQ()}}function stopSpeech(){speechQ=[];speaking=false;try{speechSynthesis.cancel()}catch(e){}}
+function selectClass(c){cls=c;document.getElementById('idxTitle').textContent=c+' - SELECT CATEGORY';document.getElementById('classBox').classList.add('hidden');document.getElementById('catBox').classList.remove('hidden');speak(c+', select a category. Skip counting by 2, by 3, by 5, or by 10.')}
+function backToClass(){document.getElementById('idxTitle').textContent='SELECT YOUR CLASS';document.getElementById('classBox').classList.remove('hidden');document.getElementById('catBox').classList.add('hidden')}
+function genQuestions(){let min=cls==='JKG'?0:50,max=cls==='JKG'?50:100;let starts=new Set();let tries=0;while(starts.size<5&&tries<500){tries++;let s=Math.floor(Math.random()*(max-min+1))+min;if(s+4*step>max)continue;if(starts.has(s))continue;starts.add(s)}questions=[...starts].map(s=>{let seq=[s,s+step,s+2*step,s+3*step,s+4*step];let correct=[seq[1],seq[2],seq[3]];let distract=new Set();let guard=0;while(distract.size<3&&guard<200){guard++;let d=Math.floor(Math.random()*(max-min+1))+min;if(correct.includes(d)||d===seq[0]||d===seq[4])continue;if(seq.includes(d))continue;distract.add(d)}return{seq,correct,distractors:[...distract]};});}
+function shuffleArr(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function startGame(s){stopSpeech();step=s;score=0;qi=0;genQuestions();showGame();renderQ();}
+function showGame(){document.getElementById('indexPage').classList.add('hidden');document.getElementById('completePage').classList.add('hidden');document.getElementById('gamePage').classList.remove('hidden');document.getElementById('btnRow').classList.remove('hidden');document.getElementById('catLabel').textContent=`${cls}  •  Skip Counting by ${step}  •  ${cls==='JKG'?'0 - 50':'50 - 100'}`;}
+function renderQ(){let q=questions[qi];filled=[null,null,null];answered=false;locked=false;document.getElementById('qst').textContent=`${qi+1} / 5`;document.getElementById('score').textContent=`${score} / 5`;document.getElementById('fb').textContent='';document.getElementById('nextBtn').disabled=true;let seqEl=document.getElementById('seq');seqEl.innerHTML='';let vals=[q.seq[0],null,null,null,q.seq[4]];vals.forEach((v,i)=>{if(i>0){let d=document.createElement('div');d.className='dot';d.textContent='.';seqEl.appendChild(d)}let b=document.createElement('div');b.className='box '+(v!==null?'given':'blank');b.id='blank'+i;b.textContent=v!==null?v:'____';seqEl.appendChild(b)});currentOpts=shuffleArr([...q.correct,...q.distractors]);let optsEl=document.getElementById('opts');optsEl.innerHTML='';currentOpts.forEach((n,idx)=>{let b=document.createElement('button');b.className='opt c'+(idx+1);b.textContent=n;b.onclick=()=>pick(b,n);optsEl.appendChild(b)});speak(`Skip counting by ${step}. Fill the missing numbers. ${q.seq[0]} to ${q.seq[4]}.`);}
+function pick(btn,n){if(locked||answered||btn.disabled)return;btn.disabled=true;speak(String(n));let idx=filled.findIndex(x=>x===null);if(idx===-1)return;filled[idx]=n;let pos=[1,2,3][idx];let el=document.getElementById('blank'+pos);el.textContent=n;el.classList.remove('blank');el.classList.add('filled');btn.classList.add('used');btn.disabled=true;if(filled.every(x=>x!==null)){locked=true;answered=true;evaluate();}}
+function evaluate(){let q=questions[qi];let ok=filled[0]===q.correct[0]&&filled[1]===q.correct[1]&&filled[2]===q.correct[2];if(ok){score++;document.getElementById('score').textContent=`${score} / 5`;document.getElementById('fb').textContent='✓ Correct!';speak(praise[Math.floor(Math.random()*praise.length)]+' Correct!');}else{document.getElementById('fb').textContent=`Correct: ${q.correct.join(' , ')}`;speak(`Oops! Try again! The correct numbers are ${q.correct.join(', ')}.`);}document.getElementById('nextBtn').disabled=false;if(qi===4){setTimeout(()=>{if(answered)showComplete()},2400);}}
+function nextQ(){if(!answered)return;if(qi<4){qi++;renderQ();}else showComplete();}
+function shuffleAll(){
+  if(answered || locked){ speak('Questions shuffled!'); return; }
+  if(qi>=4){ renderQ(); return; }
+  let others=[];
+  for(let i=0;i<questions.length;i++){ if(i!==qi) others.push(i); }
+  let pickIdx=others[Math.floor(Math.random()*others.length)];
+  let tmp=questions[qi]; questions[qi]=questions[pickIdx]; questions[pickIdx]=tmp;
+  try{ stopSpeech(); }catch(e){}
+  renderQ();
+}
+function restartGame(){stopSpeech();score=0;qi=0;genQuestions();showGame();renderQ();}
+function goHome(){stopSpeech();document.getElementById('gamePage').classList.add('hidden');document.getElementById('completePage').classList.add('hidden');document.getElementById('btnRow').classList.add('hidden');document.getElementById('indexPage').classList.remove('hidden');backToClass();}
+function showComplete(){document.getElementById('gamePage').classList.add('hidden');document.getElementById('btnRow').classList.add('hidden');document.getElementById('completePage').classList.remove('hidden');document.getElementById('finalScore').textContent=`${score} / 5`;let m=score===5?'Perfect! You are a Star!':score>=3?'Well Done! Keep Going!':'Good Try! Keep Practising!';document.getElementById('compMsg').textContent=m;document.getElementById('compSub').textContent=`${cls} • Skip Counting by ${step}`;speak(`Well done! Your score is ${score} out of 5. ${m}`);}
+</script></body></html>
